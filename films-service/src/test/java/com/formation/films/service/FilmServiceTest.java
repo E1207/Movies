@@ -48,4 +48,25 @@ class FilmServiceTest {
                 .isInstanceOf(FilmNotFoundException.class)
                 .hasMessageContaining("999");
     }
+
+    @Test
+    void shouldThrowFilmNotFoundException_whenUpdateWithUnknownId() {
+        given(filmRepository.findById(999L)).willReturn(Optional.empty());
+
+        com.formation.films.domain.dto.FilmUpdateRequest req =
+                new com.formation.films.domain.dto.FilmUpdateRequest("Dune", 2021, 155, "Villeneuve");
+
+        assertThatThrownBy(() -> filmService.update(999L, req))
+                .isInstanceOf(FilmNotFoundException.class)
+                .hasMessageContaining("999");
+    }
+
+    @Test
+    void shouldThrowFilmNotFoundException_whenDeleteWithUnknownId() {
+        given(filmRepository.existsById(999L)).willReturn(false);
+
+        assertThatThrownBy(() -> filmService.delete(999L))
+                .isInstanceOf(FilmNotFoundException.class)
+                .hasMessageContaining("999");
+    }
 }

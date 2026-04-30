@@ -17,7 +17,7 @@ gestion-films/                     ← parent POM (packaging=pom)
 
 ## Prérequis
 
-- JDK 17+
+- JDK 25+
 - Maven 3.9+
 
 ## Build complet

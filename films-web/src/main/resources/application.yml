@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.formation.films: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG

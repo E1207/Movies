@@ -1,8 +1,9 @@
 package com.formation.films.service;
 
+import org.springframework.stereotype.Component;
+
 import com.formation.films.domain.Film;
 import com.formation.films.domain.dto.FilmResponse;
-import org.springframework.stereotype.Component;
 
 @Component
 public class FilmMapper {

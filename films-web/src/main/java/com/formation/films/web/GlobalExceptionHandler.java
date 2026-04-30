@@ -1,15 +1,16 @@
 package com.formation.films.web;
 
-import com.formation.films.service.exception.FilmNotFoundException;
-import com.formation.films.service.exception.TitreDejaExistantException;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.util.Map;
-import java.util.stream.Collectors;
+import com.formation.films.service.exception.FilmNotFoundException;
+import com.formation.films.service.exception.TitreDejaExistantException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
